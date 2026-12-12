@@ -146,24 +146,63 @@ app.get("/api/products", async (_, res) => {
   catch (e) { console.error(e); res.status(500).json({ error: "Could not load products" }); }
 });
 
+/* ---- Enquiry mail ----
+   Render FREE blocks outbound SMTP ports 25/465/587 (all Gmail ports), so
+   Gmail SMTP can never work there. With RESEND_API_KEY set we send over
+   HTTPS (port 443, not blocked, free tier) via Resend. Without it we fall
+   back to SMTP (Gmail locally, or any provider on any port) — that path
+   works on your laptop and on PAID Render instances. */
+const smtpPass = () => (process.env.SMTP_PASS || "").replace(/\s+/g, ""); // Gmail shows app passwords with spaces; auth needs them removed
+
+async function sendEnquiryMail({ name, phone, productName }) {
+  const subject = `New enquiry from ${name}`;
+  const text = `Name: ${name}\nPhone: ${phone}\nProduct: ${productName || "General enquiry"}`;
+
+  if (process.env.RESEND_API_KEY) {
+    // Default sender onboarding@resend.dev may only deliver to the Resend
+    // account owner's own email — which is exactly NOTIFY_TO here. Set
+    // RESEND_FROM after verifying your own domain to mail anyone.
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: process.env.RESEND_FROM || "Glow World <onboarding@resend.dev>",
+        to: [process.env.NOTIFY_TO],
+        subject,
+        text,
+      }),
+    });
+    if (!r.ok) throw new Error(`Resend HTTP ${r.status}: ${(await r.text()).slice(0, 300)}`);
+    return;
+  }
+
+  const port = Number(process.env.SMTP_PORT || 465);
+  const mail = nodemailer.createTransport({
+    host: process.env.SMTP_HOST || "smtp.gmail.com",
+    port,
+    secure: process.env.SMTP_SECURE ? process.env.SMTP_SECURE === "true" : port === 465,
+    auth: { user: process.env.SMTP_USER, pass: smtpPass() },
+  });
+  await mail.sendMail({ from: process.env.SMTP_USER, to: process.env.NOTIFY_TO, subject, text });
+}
+
+if (process.env.RESEND_API_KEY) console.log("Mail: Resend (HTTPS) — works on Render free.");
+else if (process.env.SMTP_USER && process.env.NOTIFY_TO)
+  console.log("Mail: SMTP mode. NOTE: Render FREE blocks ports 25/465/587, so Gmail mail will FAIL on Render free — set RESEND_API_KEY (free) or upgrade Render to a paid plan.");
+else console.warn("Mail: NOTIFY_TO / SMTP_USER not set — enquiries cannot be emailed.");
+
 app.post("/api/contact", async (req, res) => {
   const { name, phone, productName } = req.body;
   if (!name?.trim() || !/^[+\d\s-]{7,15}$/.test(phone || ""))
     return res.status(400).json({ error: "Enter a valid name and phone number" });
   try {
-    const mail = nodemailer.createTransport({
-      service: "gmail",
-      auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-    });
-    await mail.sendMail({
-      from: process.env.SMTP_USER,
-      to: process.env.NOTIFY_TO,
-      subject: `New enquiry from ${name}`,
-      text: `Name: ${name}\nPhone: ${phone}\nProduct: ${productName || "General enquiry"}`,
-    });
+    await sendEnquiryMail({ name, phone, productName });
     res.json({ ok: true });
   } catch (e) {
-    console.error(e);
+    console.error("Mail send failed:", e.code || "", e.responseCode || "", e.message);
     res.status(500).json({ error: "Could not send. Please try again." });
   }
 });

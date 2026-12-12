@@ -73,11 +73,33 @@ Add one by one:
 | `SMTP_USER` | your Gmail id (for enquiry email) |
 | `SMTP_PASS` | Gmail **App Password** (Google → Security → 2-Step ON → App passwords) |
 | `NOTIFY_TO` | Gmail id where enquiries should come |
+| `RESEND_API_KEY` | **Required on Render FREE for enquiry mail** — see "Enquiry mail (SMTP)" below. Gmail SMTP alone will fail on free. |
 
 ❌ Do **NOT** add `PORT`. Render gives PORT automatically.
 ❌ Do **NOT** put these passwords in GitHub/code.
 
 After adding, go **Manual Deploy → Deploy latest commit**.
+
+### Enquiry mail (SMTP) — important Render free limit
+
+Render **free** web services cannot send on SMTP ports 25/465/587 — and Gmail
+only offers 465/587. So with only `SMTP_USER`/`SMTP_PASS` set, enquiry mail
+fails on Render free (browser shows 500 on `/api/contact`; Render Logs show
+a socket error) even though the same Gmail works on your laptop. Two fixes:
+
+1. **Free (recommended): Resend over HTTPS** — 1) Sign up at
+   https://resend.com with the same Gmail as `NOTIFY_TO`. 2) **API Keys →
+   Create API Key** (copy the `re_...` key). 3) In Render add env var
+   `RESEND_API_KEY` = that key → **Manual Deploy**. No domain needed: the
+   default sender can deliver to your own Resend account email, which is
+   where enquiries go. Later you can verify your own domain and set
+   `RESEND_FROM` to mail other addresses too.
+2. **Paid:** upgrade the service to any paid plan — then Gmail SMTP
+   (465/587) works again with just `SMTP_USER`/`SMTP_PASS`.
+
+Code supports both automatically: `RESEND_API_KEY` set → HTTPS mail;
+otherwise SMTP (`SMTP_HOST`/`SMTP_PORT`/`SMTP_SECURE` optionally override
+the Gmail defaults; spaces in the Gmail app password are stripped).
 
 ---
 
@@ -175,7 +197,7 @@ Add these (same values as your local server/.env file):
 NODE_ENV = production
 ADMIN_USER = ...
 ADMIN_PASS = ...
-JWT_SECRET = ...
+JWT_SECRET =...
 SMTP_USER = ...
 SMTP_PASS = ...        (Gmail App Password, 16 letters, no spaces)
 NOTIFY_TO = ...
@@ -191,7 +213,8 @@ Test after deploy
 2. Admin: yourlink.onrender.com/#admin → login → add product with photo ✔️
 3. Test Enquire form — email should arrive ✔️
 Remember (Free plan)
-- Site sleeps after ~15 min idle; first opening takes 30–60 seconds. Normal.
+- Site  = ...
+sleeps after ~15 min idle; first opening takes 30–60 seconds. Normal.
 - Products/photos are now permanent (Neon + Cloudinary) ✔️
 Full guide is also saved in DEPLOY-RENDER.md in your project.
 After deploy, send me your onrender.com link (no passwords!) and I'll check it live for you.
