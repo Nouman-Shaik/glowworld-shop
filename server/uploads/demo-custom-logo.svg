@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="75%">
+      <stop offset="0%" stop-color="#2a173f"/>
+      <stop offset="100%" stop-color="#0a0710"/>
+    </radialGradient>
+    <filter id="violetGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9" result="b1"/>
+      <feMerge><feMergeNode in="b1"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="pinkGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="b2"/>
+      <feMerge><feMergeNode in="b2"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="400" cy="285" r="205" fill="none" stroke="#a78bfa" stroke-width="6" filter="url(#violetGlow)"/>
+  <circle cx="400" cy="285" r="182" fill="none" stroke="#ff3fa4" stroke-width="2" opacity="0.7"/>
+  <text x="400" y="215" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="54" fill="#d6c8ff" filter="url(#violetGlow)">☕</text>
+  <text x="400" y="320" text-anchor="middle" font-family="'Brush Script MT','Segoe Script',cursive" font-size="88" fill="#ffd7ec" stroke="#ff3fa4" stroke-width="2" filter="url(#pinkGlow)">Café Glow</text>
+  <text x="400" y="375" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="bold" font-size="22" letter-spacing="8" fill="#a5fbff">CUSTOM LOGO SIGN</text>
+  <text x="400" y="520" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" letter-spacing="3" fill="#a99dbd">YOUR LOGO · AS NEON · FOR YOUR SHOP</text>
+</svg>

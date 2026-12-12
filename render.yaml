@@ -1,0 +1,41 @@
+# Render Blueprint — Glow World (single FREE web service)
+# Website + API run together from this one service.
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: glow-world
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: cd client && npm install && npm run build && cd ../server && npm install
+    startCommand: node server/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "20"
+      # Values below are SECRET — Render will ask you to fill them.
+      # Never put real secrets in this file or in GitHub.
+      - key: ADMIN_USER
+        sync: false
+      - key: ADMIN_PASS
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: NOTIFY_TO
+        sync: false
+      # Permanent products: free Postgres (Neon/Supabase) + free photo storage (Cloudinary)
+      - key: DATABASE_URL
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      # NOTE: Do NOT set PORT yourself. Render provides PORT automatically.

@@ -1,0 +1,26 @@
+[
+  {
+    "id": 2,
+    "name": "Digital LED Shop Board",
+    "description": "Bright 'OPEN' style LED board for shops and food counters. High visibility day and night, made to your size. (Demo product)",
+    "price": "8999",
+    "category": "LED Board",
+    "image": "/demo-led-board.svg"
+  },
+  {
+    "id": 3,
+    "name": "Custom Logo Neon Sign for Café",
+    "description": "Send us your logo and we turn it into a neon sign — great for cafés, salons and brands that want to stand out. (Demo product)",
+    "price": "12999",
+    "category": "Custom",
+    "image": "/demo-custom-logo.svg"
+  },
+  {
+    "id": 1797049858209,
+    "name": "led",
+    "description": "new model",
+    "price": "90000",
+    "category": "Neon",
+    "image": "/uploads/1797049858203.jpg"
+  }
+]

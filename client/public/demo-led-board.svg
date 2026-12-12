@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="75%">
+      <stop offset="0%" stop-color="#1b1030"/>
+      <stop offset="100%" stop-color="#0a0710"/>
+    </radialGradient>
+    <filter id="cyanGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="b1"/>
+      <feMerge><feMergeNode in="b1"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="pinkGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9" result="b2"/>
+      <feMerge><feMergeNode in="b2"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2.2" fill="#3ff2ff" opacity="0.20"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect x="70" y="105" width="660" height="390" rx="24" fill="#07040d" fill-opacity="0.65"/>
+  <rect x="70" y="105" width="660" height="390" rx="24" fill="url(#dots)"/>
+  <rect x="70" y="105" width="660" height="390" rx="24" fill="none" stroke="#3ff2ff" stroke-width="7" filter="url(#cyanGlow)"/>
+  <rect x="88" y="123" width="624" height="354" rx="16" fill="none" stroke="#ff3fa4" stroke-width="2" opacity="0.6"/>
+  <text x="400" y="218" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="bold" font-size="24" letter-spacing="12" fill="#a99dbd">DIGITAL</text>
+  <text x="400" y="335" text-anchor="middle" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="118" letter-spacing="14" fill="#ffe0f0" stroke="#ff3fa4" stroke-width="3" filter="url(#pinkGlow)">OPEN</text>
+  <text x="400" y="405" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="bold" font-size="32" letter-spacing="10" fill="#a5fbff" filter="url(#cyanGlow)">LED SHOP BOARD</text>
+  <text x="400" y="455" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" letter-spacing="3" fill="#a99dbd">BRIGHT · CLEAR · MADE TO ORDER</text>
+</svg>

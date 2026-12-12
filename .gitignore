@@ -1,0 +1,22 @@
+# Dependencies (Render installs these itself)
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Build output (Render builds it)
+client/dist/
+
+# Secrets — NEVER upload this file to GitHub
+.env
+server/.env
+
+# macOS junk
+.DS_Store
+
+# Photos uploaded from Admin on the live server.
+# On Render free these are temporary anyway (see DEPLOY-RENDER.md),
+# but keep the 3 demo pictures that ship with the code:
+server/uploads/*
+!server/uploads/demo-neon-sign.svg
+!server/uploads/demo-led-board.svg
+!server/uploads/demo-custom-logo.svg

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="75%">
+      <stop offset="0%" stop-color="#241735"/>
+      <stop offset="100%" stop-color="#0a0710"/>
+    </radialGradient>
+    <filter id="pinkGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="b1"/>
+      <feMerge><feMergeNode in="b1"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="cyanGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="b2"/>
+      <feMerge><feMergeNode in="b2"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect x="52" y="52" width="696" height="496" rx="28" fill="none" stroke="#3ff2ff" stroke-width="5" filter="url(#cyanGlow)" opacity="0.95"/>
+  <rect x="72" y="72" width="656" height="456" rx="20" fill="none" stroke="#ff3fa4" stroke-width="2" opacity="0.55"/>
+  <circle cx="150" cy="140" r="5" fill="#ff3fa4"/>
+  <circle cx="650" cy="140" r="5" fill="#3ff2ff"/>
+  <circle cx="150" cy="460" r="5" fill="#3ff2ff"/>
+  <circle cx="650" cy="460" r="5" fill="#ff3fa4"/>
+  <text x="400" y="245" text-anchor="middle" font-family="'Brush Script MT','Segoe Script',cursive" font-size="102" fill="#ffb3da" filter="url(#pinkGlow)">Glow World</text>
+  <text x="400" y="255" text-anchor="middle" font-family="'Brush Script MT','Segoe Script',cursive" font-size="102" fill="none" stroke="#ff3fa4" stroke-width="2.5" filter="url(#pinkGlow)">Glow World</text>
+  <text x="400" y="345" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="bold" font-size="34" letter-spacing="10" fill="#a5fbff" filter="url(#cyanGlow)">YOUR NAME IN NEON</text>
+  <text x="400" y="400" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="22" letter-spacing="4" fill="#a99dbd">✦ CUSTOM NEON SIGN ✦</text>
+  <text x="400" y="480" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" letter-spacing="2" fill="#ff7ac0">SHOPS · CAFÉS · HOMES</text>
+</svg>
