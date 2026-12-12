@@ -46,7 +46,7 @@ GitHub will ask username + password/token. Use a GitHub Personal Token if passwo
 | Region | Singapore (near India) |
 | Branch | `main` |
 | Runtime | Node |
-| **Build Command** | `cd client && npm install && npm run build && cd ../server && npm install` |
+| **Build Command** | `cd client && npm install --include=dev && npm run build && cd ../server && npm install` |
 | **Start Command** | `node server/index.js` |
 | Plan | **Free** |
 
@@ -165,7 +165,7 @@ Name	glow-world
 Region	Singapore
 Branch	main
 Runtime	Node
-Build Command	cd client && npm install && npm run build && cd ../server && npm install
+Build Command	cd client && npm install --include=dev && npm run build && cd ../server && npm install
 Start Command	node server/index.js
 Plan	Free
 4. Click Create Web Service
