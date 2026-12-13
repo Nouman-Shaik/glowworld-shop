@@ -541,7 +541,7 @@ export default function App() {
                 <Word i={1}>up</Word>
                 <br />
                 <Word i={2}>your</Word>
-                <Word i={3}>name.</Word>
+                <Word i={3}>brand.</Word>
               </motion.h1>
               <p>Custom neon signs and digital LED boards for shops, cafés, events and homes — designed, made and lit up by Glow World.</p>
               <div className="hero-cta">
